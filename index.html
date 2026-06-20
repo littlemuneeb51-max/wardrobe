@@ -1,0 +1,352 @@
+html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimension Travels (Private) Limited</title>
+    <style>
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #1565c0;
+            --accent-color: #e3f2fd;
+            --text-dark: #212121;
+            --text-light: #757575;
+            --bg-light: #f5f5f5;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar ul li {
+            margin-left: 1.5rem;
+        }
+
+        .navbar ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(13, 71, 161, 0.85), rgba(21, 101, 192, 0.85)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn {
+            background-color: var(--white);
+            color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: 1px solid var(--white);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0 auto;
+        }
+
+        /* About & Corporate Info */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        /* Registration Table Style */
+        .reg-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--white);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .reg-table th, .reg-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .reg-table th {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            font-weight: 600;
+            width: 35%;
+        }
+
+        .reg-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Services */
+        .services-section {
+            background-color: var(--white);
+            padding: 4rem 2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--bg-light);
+            padding: 2.5rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a1a1a;
+            color: #aeaeae;
+            padding: 3rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand {
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">DIMENSION TRAVELS</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Corporate Profile</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        <h1>Dimension Travels (Private) Limited</h1>
+        <p>Your trusted and officially registered corporate travel partner. Providing seamless international and domestic travel solution services, customized itineraries, and official general sales agency operations.</p>
+        <a href="#contact" class="btn">Get In Touch</a>
+    </header>
+
+    <section class="container" id="about">
+        <h2 class="section-title">Corporate Profile & Registration</h2>
+        <div class="grid-2">
+            <div class="about-text">
+                <p>Welcome to <strong>Dimension Travels (Private) Limited</strong>. We are a fully certified corporate entity registered under the Federal Board of Revenue (FBR) in Pakistan. Our operational framework adheres strictly to national regulations, ensuring maximum security, compliance, and professionalism for all our clients.</p>
+                <p>As an authorized Business entity, we manage corporate accounts, airline relations, specialized travel management solutions, and dedicated airline ticketing desks with precision and transparency.</p>
+            </div>
+            <div>
+                <table class="reg-table">
+                    <tr>
+                        <th>Company Name</th>
+                        <td>DIMENSION TRAVELS (PRIVATE) LIMITED</td>
+                    </tr>
+                    <tr>
+                        <th>Registration No.</th>
+                        <td>0071452</td>
+                    </tr>
+                    <tr>
+                        <th>Incorporation No.</th>
+                        <td>850407048</td>
+                    </tr>
+                    <tr>
+                        <th>Incorporation Date</th>
+                        <td>18-July-2023</td>
+                    </tr>
+                    <tr>
+                        <th>Date of FBR Reg.</th>
+                        <td>27-January-2010</td>
+                    </tr>
+                    <tr>
+                        <th>Type of Person</th>
+                        <td>Company</td>
+                    </tr>
+                    <tr>
+                        <th>Tax Office</th>
+                        <td>CRO Lahore</td>
+                    </tr>
+                    <tr>
+                        <th>Activity Type</th>
+                        <td>Business</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+        <h2 class="section-title">Our Premier Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>General Sales Agent (GSA)</h3>
+                <p>Proudly acting as Gsa For Azerbaijan Airlines in the regional complex, facilitating flawless airline booking, logistics, and ground operational networks.</p>
+            </div>
+            <div class="service-card">
+                <h3>Corporate Travel Management</h3>
+                <p>End-to-end travel booking, itinerary architecture, and accommodation protocols tailored specifically for organizations, executives, and commercial flights.</p>
+            </div>
+            <div class="service-card">
+                <h3>International & Domestic Ticketing</h3>
+                <p>Instant route mapping, real-time airline ticket provisioning, and comprehensive customer support for global destinations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="contact">
+        <h2 class="section-title">Official Base & Contact</h2>
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+            <p style="font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--text-dark);">
+                <strong>Registered Office Address:</strong><br>
+                Gsa For Azerbaijan Airlines 23 Ali Complex Empress Road Punjab, 54000 Pakistan
+            </p>
+            <p style="color: var(--text-light); font-size: 0.95rem;">
+                Tax Jurisdiction Area: Chief Commissioner Corporate Regional Office (CRO) Lahore.
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-brand">DIMENSION TRAVELS (PVT) LTD</div>
+        <p>FBR Taxpayer Registration Verified Corporate Portal.</p>
+        <p>&copy; 2026 Dimension Travels (Private) Limited. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("index.html file generated successfully.")
